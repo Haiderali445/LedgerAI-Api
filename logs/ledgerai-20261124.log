@@ -1,0 +1,527 @@
+2026-11-24 17:52:51.037 +05:00 [WRN] No instantiatable types implementing `IEntityTypeConfiguration` were found while while scanning assembly 'LedgerAI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.
+2026-11-24 17:52:55.234 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-24 17:52:55.235 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 17:52:58.396 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-24 17:52:58.396 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 17:52:58.861 +05:00 [INF] Executed DbCommand (408ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT migration_id, product_version
+FROM "__EFMigrationsHistory"
+ORDER BY migration_id;
+2026-11-24 17:52:58.911 +05:00 [INF] Database readiness check passed; no pending EF Core migrations
+2026-11-24 17:52:58.920 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-24 17:52:58.920 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 17:52:59.310 +05:00 [INF] Executed DbCommand (377ms) [Parameters=[@p0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT set_config('app.current_tenant', @p0, true)
+2026-11-24 17:53:00.045 +05:00 [INF] Executed DbCommand (390ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t.id, t.business_name, t.created_at, t.currency_code, t.domain_slug, t.is_active, t.ntn_no, t.strn_no, t.tenant_code, t.whats_app_phone_number_id
+FROM tenants AS t
+WHERE t.id = '11111111-1111-4111-8111-111111111111' OR t.tenant_code = 'MASTER-PKR'
+LIMIT 2
+2026-11-24 17:53:01.071 +05:00 [INF] Executed DbCommand (389ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?' (DbType = DateTime), @p3='?', @p4='?', @p5='?' (DbType = Boolean), @p6='?', @p7='?', @p8='?', @p9='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO tenants (id, business_name, created_at, currency_code, domain_slug, is_active, ntn_no, strn_no, tenant_code, whats_app_phone_number_id)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9);
+2026-11-24 17:53:01.848 +05:00 [INF] Executed DbCommand (374ms) [Parameters=[@__tenant_Id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT u.id, u.created_at, u.email, u.full_name, u.is_active, u.password_hash, u.role, u.tenant_id, u.user_code
+FROM users AS u
+WHERE u.tenant_id = @__tenant_Id_0 AND u.email = 'owner@ledgerai.local'
+LIMIT 2
+2026-11-24 17:53:02.269 +05:00 [INF] Executed DbCommand (370ms) [Parameters=[@__8__locals2_tenant_Id_0='?' (DbType = Guid), @__code_1='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u.id, u.created_at, u.email, u.full_name, u.is_active, u.password_hash, u.role, u.tenant_id, u.user_code
+FROM users AS u
+WHERE u.tenant_id = @__8__locals2_tenant_Id_0 AND u.user_code = @__code_1
+LIMIT 2
+2026-11-24 17:53:02.645 +05:00 [INF] Executed DbCommand (370ms) [Parameters=[@__8__locals2_tenant_Id_0='?' (DbType = Guid), @__code_1='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u.id, u.created_at, u.email, u.full_name, u.is_active, u.password_hash, u.role, u.tenant_id, u.user_code
+FROM users AS u
+WHERE u.tenant_id = @__8__locals2_tenant_Id_0 AND u.user_code = @__code_1
+LIMIT 2
+2026-11-24 17:53:03.397 +05:00 [INF] Executed DbCommand (372ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?', @p3='?', @p4='?' (DbType = Boolean), @p5='?', @p6='?', @p7='?' (DbType = Guid), @p8='?', @p9='?' (DbType = Guid), @p10='?' (DbType = DateTime), @p11='?', @p12='?', @p13='?' (DbType = Boolean), @p14='?', @p15='?', @p16='?' (DbType = Guid), @p17='?', @p18='?' (DbType = Guid), @p19='?' (DbType = DateTime), @p20='?', @p21='?', @p22='?' (DbType = Boolean), @p23='?', @p24='?', @p25='?' (DbType = Guid), @p26='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO users (id, created_at, email, full_name, is_active, password_hash, role, tenant_id, user_code)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8);
+INSERT INTO users (id, created_at, email, full_name, is_active, password_hash, role, tenant_id, user_code)
+VALUES (@p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17);
+INSERT INTO users (id, created_at, email, full_name, is_active, password_hash, role, tenant_id, user_code)
+VALUES (@p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25, @p26);
+2026-11-24 17:53:04.155 +05:00 [INF] Executed DbCommand (373ms) [Parameters=[@__tenantId_0='?' (DbType = Guid), @__name_1='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT c.id, c.created_at, c.description, c.is_active, c.name, c.tenant_id
+FROM categories AS c
+WHERE c.tenant_id = @__tenantId_0 AND c.name = @__name_1
+LIMIT 2
+2026-11-24 17:53:04.931 +05:00 [INF] Executed DbCommand (371ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?', @p3='?' (DbType = Boolean), @p4='?', @p5='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO categories (id, created_at, description, is_active, name, tenant_id)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+2026-11-24 17:53:05.694 +05:00 [INF] Executed DbCommand (373ms) [Parameters=[@__tenantId_0='?' (DbType = Guid), @__code_1='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u.id, u.aliases, u.allow_fractional, u.created_at, u.is_active, u.name, u.tenant_id, u.unit_code
+FROM units_of_measure AS u
+WHERE u.tenant_id = @__tenantId_0 AND u.unit_code = @__code_1
+LIMIT 2
+2026-11-24 17:53:06.480 +05:00 [INF] Executed DbCommand (381ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Object), @p2='?' (DbType = Boolean), @p3='?' (DbType = DateTime), @p4='?' (DbType = Boolean), @p5='?', @p6='?' (DbType = Guid), @p7='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO units_of_measure (id, aliases, allow_fractional, created_at, is_active, name, tenant_id, unit_code)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+2026-11-24 17:53:07.218 +05:00 [INF] Executed DbCommand (367ms) [Parameters=[@__tenantId_0='?' (DbType = Guid), @__code_1='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u.id, u.aliases, u.allow_fractional, u.created_at, u.is_active, u.name, u.tenant_id, u.unit_code
+FROM units_of_measure AS u
+WHERE u.tenant_id = @__tenantId_0 AND u.unit_code = @__code_1
+LIMIT 2
+2026-11-24 17:53:07.955 +05:00 [INF] Executed DbCommand (368ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Object), @p2='?' (DbType = Boolean), @p3='?' (DbType = DateTime), @p4='?' (DbType = Boolean), @p5='?', @p6='?' (DbType = Guid), @p7='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO units_of_measure (id, aliases, allow_fractional, created_at, is_active, name, tenant_id, unit_code)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+2026-11-24 17:53:08.706 +05:00 [INF] Executed DbCommand (369ms) [Parameters=[@__tenant_Id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT w.id, w.address, w.created_at, w.is_active, w.name, w.tenant_id, w.warehouse_code
+FROM warehouses AS w
+WHERE w.tenant_id = @__tenant_Id_0 AND w.warehouse_code = 'WH-MAIN'
+LIMIT 2
+2026-11-24 17:53:09.472 +05:00 [INF] Executed DbCommand (370ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?' (DbType = DateTime), @p3='?' (DbType = Boolean), @p4='?', @p5='?' (DbType = Guid), @p6='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO warehouses (id, address, created_at, is_active, name, tenant_id, warehouse_code)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6);
+2026-11-24 17:53:10.232 +05:00 [INF] Executed DbCommand (374ms) [Parameters=[@__tenant_Id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT p.id, p.attributes, p.barcode, p.base_unit_id, p.category_id, p.created_at, p.default_purchase_price, p.default_sales_price, p.is_active, p.is_deleted, p.is_service, p.minimum_stock, p.name, p.pack_size, p.product_code, p.secondary_unit_id, p.tenant_id, p.updated_at, p.weighted_avg_cost
+FROM products AS p
+WHERE p.tenant_id = @__tenant_Id_0 AND p.product_code = 'RICE-SUPER'
+LIMIT 2
+2026-11-24 17:53:11.064 +05:00 [INF] Executed DbCommand (385ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Object), @p2='?', @p3='?' (DbType = Guid), @p4='?' (DbType = Guid), @p5='?' (DbType = DateTime), @p6='?' (DbType = Decimal), @p7='?' (DbType = Decimal), @p8='?' (DbType = Boolean), @p9='?' (DbType = Boolean), @p10='?' (DbType = Boolean), @p11='?' (DbType = Decimal), @p12='?', @p13='?' (DbType = Decimal), @p14='?', @p15='?' (DbType = Guid), @p16='?' (DbType = Guid), @p17='?' (DbType = DateTime), @p18='?' (DbType = Decimal)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO products (id, attributes, barcode, base_unit_id, category_id, created_at, default_purchase_price, default_sales_price, is_active, is_deleted, is_service, minimum_stock, name, pack_size, product_code, secondary_unit_id, tenant_id, updated_at, weighted_avg_cost)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18);
+2026-11-24 17:53:11.823 +05:00 [INF] Executed DbCommand (371ms) [Parameters=[@__tenant_Id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT s.id, s.batch_code, s.created_at, s.expires_at, s.manufactured_at, s.product_id, s.quantity_on_hand, s.quantity_reserved, s.tenant_id, s.unit_cost, s.warehouse_id
+FROM stock_batches AS s
+WHERE s.tenant_id = @__tenant_Id_0 AND s.batch_code = 'RICE-2026-A'
+LIMIT 2
+2026-11-24 17:53:12.646 +05:00 [INF] Executed DbCommand (412ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?' (DbType = DateTime), @p3='?' (DbType = Date), @p4='?' (DbType = Date), @p5='?' (DbType = Guid), @p6='?' (DbType = Decimal), @p7='?' (DbType = Decimal), @p8='?' (DbType = Guid), @p9='?' (DbType = Decimal), @p10='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO stock_batches (id, batch_code, created_at, expires_at, manufactured_at, product_id, quantity_on_hand, quantity_reserved, tenant_id, unit_cost, warehouse_id)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10);
+2026-11-24 17:53:13.399 +05:00 [INF] Executed DbCommand (369ms) [Parameters=[@__tenant_Id_0='?' (DbType = Guid), @__batch_Id_1='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT s.id, s.batch_id, s.created_at, s.created_by, s.movement_type, s.notes, s.product_id, s.quantity_delta, s.reference_id, s.reference_type, s.tenant_id, s.unit_cost, s.warehouse_id
+FROM stock_movements AS s
+WHERE s.tenant_id = @__tenant_Id_0 AND s.reference_type = 'SEED_PURCHASE' AND s.reference_id = @__batch_Id_1
+LIMIT 2
+2026-11-24 17:53:14.199 +05:00 [ERR] Failed executing DbCommand (383ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Guid), @p2='?' (DbType = DateTime), @p3='?' (DbType = Guid), @p4='?', @p5='?', @p6='?' (DbType = Guid), @p7='?' (DbType = Decimal), @p8='?' (DbType = Guid), @p9='?', @p10='?' (DbType = Guid), @p11='?' (DbType = Decimal), @p12='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO stock_movements (id, batch_id, created_at, created_by, movement_type, notes, product_id, quantity_delta, reference_id, reference_type, tenant_id, unit_cost, warehouse_id)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12);
+2026-11-24 17:53:14.985 +05:00 [ERR] An exception occurred in the database while saving changes for context type 'LedgerAI.Api.Data.Context.LedgerDbContext'.
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Npgsql.PostgresException (0x80004005): 23514: new row for relation "stock_movements" violates check constraint "ck_movements_type"
+
+DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+  Exception data:
+    Severity: ERROR
+    SqlState: 23514
+    MessageText: new row for relation "stock_movements" violates check constraint "ck_movements_type"
+    Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+    SchemaName: public
+    TableName: stock_movements
+    ConstraintName: ck_movements_type
+    File: execMain.c
+    Line: 2090
+    Routine: ExecConstraints
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Npgsql.PostgresException (0x80004005): 23514: new row for relation "stock_movements" violates check constraint "ck_movements_type"
+
+DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+  Exception data:
+    Severity: ERROR
+    SqlState: 23514
+    MessageText: new row for relation "stock_movements" violates check constraint "ck_movements_type"
+    Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+    SchemaName: public
+    TableName: stock_movements
+    ConstraintName: ck_movements_type
+    File: execMain.c
+    Line: 2090
+    Routine: ExecConstraints
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+2026-11-24 17:54:27.633 +05:00 [WRN] No instantiatable types implementing `IEntityTypeConfiguration` were found while while scanning assembly 'LedgerAI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.
+2026-11-24 17:54:31.665 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-24 17:54:31.667 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 17:54:34.930 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-24 17:54:34.933 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 17:54:35.400 +05:00 [INF] Executed DbCommand (415ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT migration_id, product_version
+FROM "__EFMigrationsHistory"
+ORDER BY migration_id;
+2026-11-24 17:54:35.486 +05:00 [INF] Database readiness check passed; no pending EF Core migrations
+2026-11-24 17:54:35.502 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-24 17:54:35.503 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 17:54:35.929 +05:00 [INF] Executed DbCommand (399ms) [Parameters=[@p0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT set_config('app.current_tenant', @p0, true)
+2026-11-24 17:54:36.892 +05:00 [INF] Executed DbCommand (396ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t.id, t.business_name, t.created_at, t.currency_code, t.domain_slug, t.is_active, t.ntn_no, t.strn_no, t.tenant_code, t.whats_app_phone_number_id
+FROM tenants AS t
+WHERE t.id = '11111111-1111-4111-8111-111111111111' OR t.tenant_code = 'MASTER-PKR'
+LIMIT 2
+2026-11-24 17:54:37.909 +05:00 [INF] Executed DbCommand (390ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?' (DbType = DateTime), @p3='?', @p4='?', @p5='?' (DbType = Boolean), @p6='?', @p7='?', @p8='?', @p9='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO tenants (id, business_name, created_at, currency_code, domain_slug, is_active, ntn_no, strn_no, tenant_code, whats_app_phone_number_id)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9);
+2026-11-24 17:54:38.711 +05:00 [INF] Executed DbCommand (383ms) [Parameters=[@__tenant_Id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT u.id, u.created_at, u.email, u.full_name, u.is_active, u.password_hash, u.role, u.tenant_id, u.user_code
+FROM users AS u
+WHERE u.tenant_id = @__tenant_Id_0 AND u.email = 'owner@ledgerai.local'
+LIMIT 2
+2026-11-24 17:54:39.155 +05:00 [INF] Executed DbCommand (384ms) [Parameters=[@__8__locals1_tenant_Id_0='?' (DbType = Guid), @__code_1='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u.id, u.created_at, u.email, u.full_name, u.is_active, u.password_hash, u.role, u.tenant_id, u.user_code
+FROM users AS u
+WHERE u.tenant_id = @__8__locals1_tenant_Id_0 AND u.user_code = @__code_1
+LIMIT 2
+2026-11-24 17:54:39.587 +05:00 [INF] Executed DbCommand (422ms) [Parameters=[@__8__locals1_tenant_Id_0='?' (DbType = Guid), @__code_1='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u.id, u.created_at, u.email, u.full_name, u.is_active, u.password_hash, u.role, u.tenant_id, u.user_code
+FROM users AS u
+WHERE u.tenant_id = @__8__locals1_tenant_Id_0 AND u.user_code = @__code_1
+LIMIT 2
+2026-11-24 17:54:40.379 +05:00 [INF] Executed DbCommand (382ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?', @p3='?', @p4='?' (DbType = Boolean), @p5='?', @p6='?', @p7='?' (DbType = Guid), @p8='?', @p9='?' (DbType = Guid), @p10='?' (DbType = DateTime), @p11='?', @p12='?', @p13='?' (DbType = Boolean), @p14='?', @p15='?', @p16='?' (DbType = Guid), @p17='?', @p18='?' (DbType = Guid), @p19='?' (DbType = DateTime), @p20='?', @p21='?', @p22='?' (DbType = Boolean), @p23='?', @p24='?', @p25='?' (DbType = Guid), @p26='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO users (id, created_at, email, full_name, is_active, password_hash, role, tenant_id, user_code)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8);
+INSERT INTO users (id, created_at, email, full_name, is_active, password_hash, role, tenant_id, user_code)
+VALUES (@p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17);
+INSERT INTO users (id, created_at, email, full_name, is_active, password_hash, role, tenant_id, user_code)
+VALUES (@p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25, @p26);
+2026-11-24 17:54:41.170 +05:00 [INF] Executed DbCommand (380ms) [Parameters=[@__tenantId_0='?' (DbType = Guid), @__name_1='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT c.id, c.created_at, c.description, c.is_active, c.name, c.tenant_id
+FROM categories AS c
+WHERE c.tenant_id = @__tenantId_0 AND c.name = @__name_1
+LIMIT 2
+2026-11-24 17:54:42.023 +05:00 [INF] Executed DbCommand (422ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?', @p3='?' (DbType = Boolean), @p4='?', @p5='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO categories (id, created_at, description, is_active, name, tenant_id)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+2026-11-24 17:54:42.814 +05:00 [INF] Executed DbCommand (381ms) [Parameters=[@__tenantId_0='?' (DbType = Guid), @__code_1='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u.id, u.aliases, u.allow_fractional, u.created_at, u.is_active, u.name, u.tenant_id, u.unit_code
+FROM units_of_measure AS u
+WHERE u.tenant_id = @__tenantId_0 AND u.unit_code = @__code_1
+LIMIT 2
+2026-11-24 17:54:43.637 +05:00 [INF] Executed DbCommand (389ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Object), @p2='?' (DbType = Boolean), @p3='?' (DbType = DateTime), @p4='?' (DbType = Boolean), @p5='?', @p6='?' (DbType = Guid), @p7='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO units_of_measure (id, aliases, allow_fractional, created_at, is_active, name, tenant_id, unit_code)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+2026-11-24 17:54:44.405 +05:00 [INF] Executed DbCommand (381ms) [Parameters=[@__tenantId_0='?' (DbType = Guid), @__code_1='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u.id, u.aliases, u.allow_fractional, u.created_at, u.is_active, u.name, u.tenant_id, u.unit_code
+FROM units_of_measure AS u
+WHERE u.tenant_id = @__tenantId_0 AND u.unit_code = @__code_1
+LIMIT 2
+2026-11-24 17:54:45.214 +05:00 [INF] Executed DbCommand (381ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Object), @p2='?' (DbType = Boolean), @p3='?' (DbType = DateTime), @p4='?' (DbType = Boolean), @p5='?', @p6='?' (DbType = Guid), @p7='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO units_of_measure (id, aliases, allow_fractional, created_at, is_active, name, tenant_id, unit_code)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+2026-11-24 17:54:46.094 +05:00 [INF] Executed DbCommand (379ms) [Parameters=[@__tenant_Id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT w.id, w.address, w.created_at, w.is_active, w.name, w.tenant_id, w.warehouse_code
+FROM warehouses AS w
+WHERE w.tenant_id = @__tenant_Id_0 AND w.warehouse_code = 'WH-MAIN'
+LIMIT 2
+2026-11-24 17:54:46.945 +05:00 [INF] Executed DbCommand (406ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?' (DbType = DateTime), @p3='?' (DbType = Boolean), @p4='?', @p5='?' (DbType = Guid), @p6='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO warehouses (id, address, created_at, is_active, name, tenant_id, warehouse_code)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6);
+2026-11-24 17:54:47.721 +05:00 [INF] Executed DbCommand (383ms) [Parameters=[@__tenant_Id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT p.id, p.attributes, p.barcode, p.base_unit_id, p.category_id, p.created_at, p.default_purchase_price, p.default_sales_price, p.is_active, p.is_deleted, p.is_service, p.minimum_stock, p.name, p.pack_size, p.product_code, p.secondary_unit_id, p.tenant_id, p.updated_at, p.weighted_avg_cost
+FROM products AS p
+WHERE p.tenant_id = @__tenant_Id_0 AND p.product_code = 'RICE-SUPER'
+LIMIT 2
+2026-11-24 17:54:48.572 +05:00 [INF] Executed DbCommand (390ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Object), @p2='?', @p3='?' (DbType = Guid), @p4='?' (DbType = Guid), @p5='?' (DbType = DateTime), @p6='?' (DbType = Decimal), @p7='?' (DbType = Decimal), @p8='?' (DbType = Boolean), @p9='?' (DbType = Boolean), @p10='?' (DbType = Boolean), @p11='?' (DbType = Decimal), @p12='?', @p13='?' (DbType = Decimal), @p14='?', @p15='?' (DbType = Guid), @p16='?' (DbType = Guid), @p17='?' (DbType = DateTime), @p18='?' (DbType = Decimal)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO products (id, attributes, barcode, base_unit_id, category_id, created_at, default_purchase_price, default_sales_price, is_active, is_deleted, is_service, minimum_stock, name, pack_size, product_code, secondary_unit_id, tenant_id, updated_at, weighted_avg_cost)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18);
+2026-11-24 17:54:49.350 +05:00 [INF] Executed DbCommand (380ms) [Parameters=[@__tenant_Id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT s.id, s.batch_code, s.created_at, s.expires_at, s.manufactured_at, s.product_id, s.quantity_on_hand, s.quantity_reserved, s.tenant_id, s.unit_cost, s.warehouse_id
+FROM stock_batches AS s
+WHERE s.tenant_id = @__tenant_Id_0 AND s.batch_code = 'RICE-2026-A'
+LIMIT 2
+2026-11-24 17:54:50.234 +05:00 [INF] Executed DbCommand (397ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?' (DbType = DateTime), @p3='?' (DbType = Date), @p4='?' (DbType = Date), @p5='?' (DbType = Guid), @p6='?' (DbType = Decimal), @p7='?' (DbType = Decimal), @p8='?' (DbType = Guid), @p9='?' (DbType = Decimal), @p10='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO stock_batches (id, batch_code, created_at, expires_at, manufactured_at, product_id, quantity_on_hand, quantity_reserved, tenant_id, unit_cost, warehouse_id)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10);
+2026-11-24 17:54:51.010 +05:00 [INF] Executed DbCommand (381ms) [Parameters=[@__tenant_Id_0='?' (DbType = Guid), @__batch_Id_1='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT s.id, s.batch_id, s.created_at, s.created_by, s.movement_type, s.notes, s.product_id, s.quantity_delta, s.reference_id, s.reference_type, s.tenant_id, s.unit_cost, s.warehouse_id
+FROM stock_movements AS s
+WHERE s.tenant_id = @__tenant_Id_0 AND s.reference_type = 'SEED_PURCHASE' AND s.reference_id = @__batch_Id_1
+LIMIT 2
+2026-11-24 17:54:51.841 +05:00 [ERR] Failed executing DbCommand (401ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Guid), @p2='?' (DbType = DateTime), @p3='?' (DbType = Guid), @p4='?', @p5='?', @p6='?' (DbType = Guid), @p7='?' (DbType = Decimal), @p8='?' (DbType = Guid), @p9='?', @p10='?' (DbType = Guid), @p11='?' (DbType = Decimal), @p12='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO stock_movements (id, batch_id, created_at, created_by, movement_type, notes, product_id, quantity_delta, reference_id, reference_type, tenant_id, unit_cost, warehouse_id)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12);
+2026-11-24 17:54:52.652 +05:00 [ERR] An exception occurred in the database while saving changes for context type 'LedgerAI.Api.Data.Context.LedgerDbContext'.
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Npgsql.PostgresException (0x80004005): 23514: new row for relation "stock_movements" violates check constraint "ck_movements_type"
+
+DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+  Exception data:
+    Severity: ERROR
+    SqlState: 23514
+    MessageText: new row for relation "stock_movements" violates check constraint "ck_movements_type"
+    Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+    SchemaName: public
+    TableName: stock_movements
+    ConstraintName: ck_movements_type
+    File: execMain.c
+    Line: 2090
+    Routine: ExecConstraints
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Npgsql.PostgresException (0x80004005): 23514: new row for relation "stock_movements" violates check constraint "ck_movements_type"
+
+DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+  Exception data:
+    Severity: ERROR
+    SqlState: 23514
+    MessageText: new row for relation "stock_movements" violates check constraint "ck_movements_type"
+    Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+    SchemaName: public
+    TableName: stock_movements
+    ConstraintName: ck_movements_type
+    File: execMain.c
+    Line: 2090
+    Routine: ExecConstraints
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+2026-11-24 18:27:46.862 +05:00 [WRN] No instantiatable types implementing `IEntityTypeConfiguration` were found while while scanning assembly 'LedgerAI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.
+2026-11-24 18:28:14.867 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-24 18:28:14.869 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 18:28:34.754 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-24 18:28:34.760 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 18:28:39.977 +05:00 [INF] Executed DbCommand (5,186ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT migration_id, product_version
+FROM "__EFMigrationsHistory"
+ORDER BY migration_id;
+2026-11-24 18:28:40.051 +05:00 [INF] Database readiness check passed; no pending EF Core migrations
+2026-11-24 18:28:40.075 +05:00 [INF] OutboxDispatcherWorker started
+2026-11-24 18:29:08.919 +05:00 [INF] HTTP GET /health responded 200 in 24.1899 ms
+2026-11-24 18:29:09.964 +05:00 [INF] HTTP GET /favicon.ico responded 404 in 1.0990 ms
+2026-11-24 18:29:15.408 +05:00 [INF] HTTP GET /api/metadata responded 200 in 49.1608 ms
+2026-11-24 18:29:23.217 +05:00 [INF] Retrieving catalog products
+2026-11-24 18:29:23.237 +05:00 [INF] HTTP GET /api/catalog/products responded 200 in 58.5677 ms
+2026-11-24 18:41:44.790 +05:00 [INF] Retrieving catalog products
+2026-11-24 18:41:44.792 +05:00 [INF] HTTP GET /api/catalog/products responded 200 in 12.6280 ms
+2026-11-24 18:42:00.097 +05:00 [INF] HTTP GET /api/users responded 404 in 0.1427 ms
+2026-11-24 18:50:59.126 +05:00 [WRN] No instantiatable types implementing `IEntityTypeConfiguration` were found while while scanning assembly 'LedgerAI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.
+2026-11-24 18:51:32.287 +05:00 [WRN] No instantiatable types implementing `IEntityTypeConfiguration` were found while while scanning assembly 'LedgerAI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.
+2026-11-24 18:52:00.742 +05:00 [WRN] No instantiatable types implementing `IEntityTypeConfiguration` were found while while scanning assembly 'LedgerAI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.
+2026-11-24 18:52:03.748 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-24 18:52:03.749 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 18:52:04.075 +05:00 [INF] Executed DbCommand (307ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT migration_id, product_version
+FROM "__EFMigrationsHistory"
+ORDER BY migration_id;
+2026-11-24 18:52:04.111 +05:00 [INF] Database connection closed for aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 18:54:42.381 +05:00 [WRN] No instantiatable types implementing `IEntityTypeConfiguration` were found while while scanning assembly 'LedgerAI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.
+2026-11-24 18:55:16.699 +05:00 [WRN] No instantiatable types implementing `IEntityTypeConfiguration` were found while while scanning assembly 'LedgerAI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.
+2026-11-24 18:55:33.420 +05:00 [WRN] No instantiatable types implementing `IEntityTypeConfiguration` were found while while scanning assembly 'LedgerAI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.
+2026-11-24 18:55:36.976 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-24 18:55:36.976 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 18:55:37.316 +05:00 [INF] Executed DbCommand (319ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT migration_id, product_version
+FROM "__EFMigrationsHistory"
+ORDER BY migration_id;
+2026-11-24 18:55:37.353 +05:00 [INF] Database connection closed for aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 18:55:40.878 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-24 18:55:40.878 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 18:55:40.890 +05:00 [INF] Database connection closed for aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 18:55:40.891 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-24 18:55:40.891 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 18:55:41.275 +05:00 [INF] Executed DbCommand (315ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (
+    migration_id character varying(150) NOT NULL,
+    product_version character varying(32) NOT NULL,
+    CONSTRAINT pk___ef_migrations_history PRIMARY KEY (migration_id)
+);
+2026-11-24 18:55:42.658 +05:00 [INF] Executed DbCommand (1,374ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+2026-11-24 18:55:43.046 +05:00 [INF] Executed DbCommand (387ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT migration_id, product_version
+FROM "__EFMigrationsHistory"
+ORDER BY migration_id;
+2026-11-24 18:55:44.102 +05:00 [INF] Executed DbCommand (966ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DROP INDEX idx_ledger_invoice;
+2026-11-24 18:55:46.276 +05:00 [INF] Executed DbCommand (2,173ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DROP INDEX idx_ledger_order;
+2026-11-24 18:55:46.582 +05:00 [INF] Executed DbCommand (306ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+ALTER INDEX idx_invoices_order RENAME TO ix_invoices_order_id;
+2026-11-24 18:55:46.955 +05:00 [INF] Executed DbCommand (372ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+ALTER TABLE stock_movements ALTER COLUMN movement_type TYPE character varying(30);
+2026-11-24 18:55:47.278 +05:00 [INF] Executed DbCommand (322ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+ALTER TABLE inbound_messages ALTER COLUMN processing_status TYPE character varying(30);
+2026-11-24 18:55:47.640 +05:00 [INF] Executed DbCommand (361ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX idx_ledger_invoice ON ledger_entries (tenant_id, invoice_id);
+2026-11-24 18:55:47.952 +05:00 [INF] Executed DbCommand (312ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX idx_ledger_order ON ledger_entries (tenant_id, order_id);
+2026-11-24 18:55:48.266 +05:00 [INF] Executed DbCommand (313ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX idx_invoices_order ON invoices (tenant_id, order_id);
+2026-11-24 18:55:48.570 +05:00 [INF] Executed DbCommand (303ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "__EFMigrationsHistory" (migration_id, product_version)
+VALUES ('20261124135443_SyncValueConvertersAndModel', '9.0.1');
+2026-11-24 18:55:48.970 +05:00 [INF] Database connection closed for aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 19:04:01.520 +05:00 [WRN] No instantiatable types implementing `IEntityTypeConfiguration` were found while while scanning assembly 'LedgerAI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.
+2026-11-24 19:04:06.231 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-24 19:04:06.232 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 19:04:09.385 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-24 19:04:09.385 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 19:04:09.849 +05:00 [INF] Executed DbCommand (415ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT migration_id, product_version
+FROM "__EFMigrationsHistory"
+ORDER BY migration_id;
+2026-11-24 19:04:09.895 +05:00 [INF] Database readiness check passed; no pending EF Core migrations
+2026-11-24 19:04:09.904 +05:00 [INF] OutboxDispatcherWorker started
+2026-11-24 19:09:19.349 +05:00 [WRN] No instantiatable types implementing `IEntityTypeConfiguration` were found while while scanning assembly 'LedgerAI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.
+2026-11-24 19:09:23.100 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-24 19:09:23.101 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 19:09:26.771 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-24 19:09:26.772 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 19:09:27.269 +05:00 [INF] Executed DbCommand (453ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT migration_id, product_version
+FROM "__EFMigrationsHistory"
+ORDER BY migration_id;
+2026-11-24 19:09:27.311 +05:00 [INF] Database readiness check passed; no pending EF Core migrations
+2026-11-24 19:09:27.337 +05:00 [INF] OutboxDispatcherWorker started
+2026-11-24 19:10:25.565 +05:00 [WRN] No instantiatable types implementing `IEntityTypeConfiguration` were found while while scanning assembly 'LedgerAI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.
+2026-11-24 19:10:30.997 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-24 19:10:30.998 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 19:10:39.015 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-24 19:10:39.015 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 19:10:39.571 +05:00 [INF] Executed DbCommand (518ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT migration_id, product_version
+FROM "__EFMigrationsHistory"
+ORDER BY migration_id;
+2026-11-24 19:10:39.612 +05:00 [INF] Database readiness check passed; no pending EF Core migrations
+2026-11-24 19:10:39.619 +05:00 [INF] OutboxDispatcherWorker started
+2026-11-24 19:42:10.688 +05:00 [WRN] Failed to determine the https port for redirect.
+2026-11-24 19:42:10.709 +05:00 [INF] HTTP GET /health responded 200 in 21.5505 ms
+2026-11-24 19:42:15.975 +05:00 [INF] HTTP GET /api/invoices responded 200 in 100.6885 ms
+2026-11-24 19:42:21.111 +05:00 [INF] HTTP GET /api/orders responded 200 in 19.9224 ms
+2026-11-24 19:42:24.479 +05:00 [INF] HTTP GET /api/accounts responded 200 in 19.0264 ms
+2026-11-24 19:42:28.764 +05:00 [INF] Retrieving catalog products
+2026-11-24 19:42:28.767 +05:00 [INF] HTTP GET /api/catalog/products responded 200 in 6.0257 ms
+2026-11-24 19:42:31.359 +05:00 [INF] HTTP GET /api/accounts responded 200 in 0.8796 ms
+2026-11-24 19:42:33.282 +05:00 [INF] HTTP GET /api/orders responded 200 in 2.6764 ms
+2026-11-24 19:42:36.041 +05:00 [INF] HTTP GET /health responded 200 in 0.4582 ms
+2026-11-24 19:42:40.526 +05:00 [INF] HTTP GET /api/invoices responded 200 in 0.8056 ms
+2026-11-24 19:42:43.710 +05:00 [INF] Retrieving catalog products
+2026-11-24 19:42:43.710 +05:00 [INF] HTTP GET /api/catalog/products responded 200 in 0.9551 ms
+2026-11-24 19:42:44.769 +05:00 [INF] Retrieving catalog products
+2026-11-24 19:42:44.769 +05:00 [INF] HTTP GET /api/catalog/products responded 200 in 1.0454 ms
+2026-11-24 19:42:45.862 +05:00 [INF] Retrieving catalog products
+2026-11-24 19:42:45.863 +05:00 [INF] HTTP GET /api/catalog/products responded 200 in 1.0488 ms
+2026-11-24 19:42:46.924 +05:00 [INF] Retrieving catalog products
+2026-11-24 19:42:46.925 +05:00 [INF] HTTP GET /api/catalog/products responded 200 in 0.4061 ms
+2026-11-24 19:49:26.192 +05:00 [WRN] No instantiatable types implementing `IEntityTypeConfiguration` were found while while scanning assembly 'LedgerAI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.
+2026-11-24 19:49:33.195 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-24 19:49:33.196 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 19:49:41.106 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-24 19:49:41.106 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 19:49:41.568 +05:00 [INF] Executed DbCommand (431ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT migration_id, product_version
+FROM "__EFMigrationsHistory"
+ORDER BY migration_id;
+2026-11-24 19:49:41.609 +05:00 [INF] Database readiness check passed; no pending EF Core migrations
+2026-11-24 19:49:41.618 +05:00 [INF] OutboxDispatcherWorker started
+2026-11-24 19:54:21.590 +05:00 [WRN] No instantiatable types implementing `IEntityTypeConfiguration` were found while while scanning assembly 'LedgerAI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.
+2026-11-24 19:54:37.111 +05:00 [ERR] Database connection failed for aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+Npgsql.NpgsqlException (0x80004005): Exception while reading from stream
+ ---> System.TimeoutException: Timeout during reading attempt
+   at Npgsql.Internal.NpgsqlReadBuffer.<Ensure>g__EnsureLong|55_0(NpgsqlReadBuffer buffer, Int32 count, Boolean async, Boolean readingNotifications)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|214_1(NpgsqlConnector conn, SslMode sslMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.UnpooledDataSource.Get(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+2026-11-24 19:54:37.138 +05:00 [ERR] Database readiness check failed: PostgreSQL is unreachable
+2026-11-24 19:54:37.153 +05:00 [INF] OutboxDispatcherWorker started
+2026-11-24 19:55:49.673 +05:00 [WRN] No instantiatable types implementing `IEntityTypeConfiguration` were found while while scanning assembly 'LedgerAI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.
+2026-11-24 19:55:59.480 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-24 19:55:59.483 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 19:56:05.148 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-24 19:56:05.151 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-24 19:56:05.572 +05:00 [INF] Executed DbCommand (394ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT migration_id, product_version
+FROM "__EFMigrationsHistory"
+ORDER BY migration_id;
+2026-11-24 19:56:05.632 +05:00 [INF] Database readiness check passed; no pending EF Core migrations
+2026-11-24 19:56:05.652 +05:00 [INF] OutboxDispatcherWorker started
+2026-11-24 19:56:14.002 +05:00 [INF] HTTP GET /health responded 200 in 15.1196 ms
+2026-11-24 19:56:46.977 +05:00 [INF] HTTP GET /scaler/v1 responded 404 in 0.7370 ms
+2026-11-24 19:57:07.981 +05:00 [INF] HTTP GET /swagger/index.html responded 404 in 0.0681 ms
+2026-11-24 19:57:15.957 +05:00 [INF] HTTP GET /swagger/index.html responded 404 in 0.0394 ms
+2026-11-24 19:57:18.762 +05:00 [INF] Retrieving catalog products
+2026-11-24 19:57:18.792 +05:00 [INF] HTTP GET /api/catalog/products responded 200 in 69.8987 ms
+2026-11-24 19:58:45.395 +05:00 [INF] HTTP GET /scaler/v1 responded 404 in 0.0382 ms
+2026-11-24 19:59:14.381 +05:00 [INF] HTTP GET /scalar/v1 responded 307 in 3.1309 ms
+2026-11-24 19:59:14.416 +05:00 [INF] HTTP GET /scalar/v1 responded 200 in 25.8811 ms
+2026-11-24 19:59:14.644 +05:00 [INF] HTTP GET /scalar/scalar.js responded 200 in 185.5003 ms
+2026-11-24 19:59:14.910 +05:00 [INF] HTTP GET /openapi/v1.json responded 200 in 177.7154 ms
+2026-11-24 20:00:57.662 +05:00 [INF] Retrieving catalog products
+2026-11-24 20:00:57.664 +05:00 [INF] HTTP GET /api/Catalog/products responded 200 in 2.7090 ms
+2026-11-24 20:02:12.865 +05:00 [INF] Retrieving catalog products
+2026-11-24 20:02:12.867 +05:00 [INF] HTTP GET /api/Catalog/products responded 200 in 13.7397 ms
+2026-11-24 20:02:16.684 +05:00 [INF] Retrieving catalog products
+2026-11-24 20:02:16.689 +05:00 [INF] HTTP GET /api/Catalog/products responded 200 in 5.0801 ms
+2026-11-24 20:02:18.677 +05:00 [INF] Retrieving catalog products
+2026-11-24 20:02:18.681 +05:00 [INF] HTTP GET /api/Catalog/products responded 200 in 4.5415 ms
+2026-11-24 20:03:09.073 +05:00 [INF] HTTP GET /api/Accounts responded 200 in 76.4990 ms

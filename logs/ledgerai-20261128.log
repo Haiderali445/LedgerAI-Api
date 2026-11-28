@@ -1,0 +1,1800 @@
+2026-11-28 14:56:35.353 +05:00 [WRN] No instantiatable types implementing `IEntityTypeConfiguration` were found while while scanning assembly 'LedgerAI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.
+2026-11-28 14:56:50.900 +05:00 [ERR] Database connection failed for aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+Npgsql.NpgsqlException (0x80004005): Failed to connect to 54.64.190.72:5432
+ ---> System.TimeoutException: The operation has timed out.
+   at Npgsql.TaskTimeoutAndCancellation.ExecuteAsync(Func`2 getTaskFunc, NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(SslMode sslMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|214_1(NpgsqlConnector conn, SslMode sslMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.UnpooledDataSource.Get(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+2026-11-28 14:56:50.932 +05:00 [ERR] Database readiness check failed: PostgreSQL is unreachable
+2026-11-28 14:56:50.957 +05:00 [INF] OutboxDispatcherWorker started
+2026-11-28 14:56:51.803 +05:00 [INF] HTTP GET /api/metadata responded 200 in 42.2605 ms
+2026-11-28 14:56:52.715 +05:00 [INF] HTTP GET /favicon.ico responded 404 in 0.6490 ms
+2026-11-28 14:57:06.146 +05:00 [INF] HTTP GET /health responded 200 in 6.8856 ms
+2026-11-28 14:57:08.386 +05:00 [INF] HTTP GET /health responded 200 in 0.5469 ms
+2026-11-28 14:57:17.783 +05:00 [INF] Retrieving catalog products
+2026-11-28 14:57:17.797 +05:00 [INF] HTTP GET /api/catalog/products responded 200 in 61.3962 ms
+2026-11-28 14:57:26.446 +05:00 [INF] Retrieving catalog products
+2026-11-28 14:57:26.449 +05:00 [INF] HTTP GET /api/catalog/products responded 200 in 3.4563 ms
+2026-11-28 14:57:28.204 +05:00 [INF] Retrieving catalog products
+2026-11-28 14:57:28.205 +05:00 [INF] HTTP GET /api/catalog/products responded 200 in 2.3205 ms
+2026-11-28 14:57:42.657 +05:00 [INF] OutboxDispatcherWorker stopped
+2026-11-28 16:16:18.517 +05:00 [WRN] No instantiatable types implementing `IEntityTypeConfiguration` were found while while scanning assembly 'LedgerAI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.
+2026-11-28 16:16:21.722 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:16:21.725 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:16:23.316 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:16:23.317 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:16:23.576 +05:00 [INF] Executed DbCommand (228ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT migration_id, product_version
+FROM "__EFMigrationsHistory"
+ORDER BY migration_id;
+2026-11-28 16:16:23.642 +05:00 [INF] Database readiness check passed; no pending EF Core migrations
+2026-11-28 16:16:23.658 +05:00 [INF] OutboxDispatcherWorker started
+2026-11-28 16:16:24.106 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:16:24.108 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:16:24.339 +05:00 [INF] Executed DbCommand (222ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:16:34.424 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:16:34.425 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:16:34.630 +05:00 [INF] Executed DbCommand (204ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:16:44.639 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:16:44.640 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:16:45.143 +05:00 [INF] Executed DbCommand (500ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:16:46.946 +05:00 [INF] Retrieving catalog products
+2026-11-28 16:16:46.951 +05:00 [WRN] Catalog product retrieval failed
+2026-11-28 16:16:46.987 +05:00 [INF] HTTP GET /api/catalog/products responded 400 in 73.9544 ms
+2026-11-28 16:16:49.576 +05:00 [INF] Retrieving catalog products
+2026-11-28 16:16:49.578 +05:00 [WRN] Catalog product retrieval failed
+2026-11-28 16:16:49.580 +05:00 [INF] HTTP GET /api/catalog/products responded 400 in 3.6923 ms
+2026-11-28 16:16:50.359 +05:00 [INF] Retrieving catalog products
+2026-11-28 16:16:50.360 +05:00 [WRN] Catalog product retrieval failed
+2026-11-28 16:16:50.361 +05:00 [INF] HTTP GET /api/catalog/products responded 400 in 3.3939 ms
+2026-11-28 16:16:50.784 +05:00 [INF] Retrieving catalog products
+2026-11-28 16:16:50.785 +05:00 [WRN] Catalog product retrieval failed
+2026-11-28 16:16:50.787 +05:00 [INF] HTTP GET /api/catalog/products responded 400 in 2.3566 ms
+2026-11-28 16:16:50.989 +05:00 [INF] Retrieving catalog products
+2026-11-28 16:16:50.990 +05:00 [WRN] Catalog product retrieval failed
+2026-11-28 16:16:50.991 +05:00 [INF] HTTP GET /api/catalog/products responded 400 in 2.7382 ms
+2026-11-28 16:16:55.145 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:16:55.146 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:16:55.340 +05:00 [INF] Executed DbCommand (192ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:16:58.537 +05:00 [INF] HTTP GET /health responded 200 in 7.3550 ms
+2026-11-28 16:17:05.346 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:17:05.352 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:17:05.558 +05:00 [INF] Executed DbCommand (200ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:17:15.585 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:17:15.586 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:17:17.018 +05:00 [INF] Executed DbCommand (1,430ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:17:20.973 +05:00 [INF] HTTP GET /scalar/v1 responded 200 in 53.3840 ms
+2026-11-28 16:17:21.372 +05:00 [INF] HTTP GET /openapi/v1.json responded 200 in 234.5818 ms
+2026-11-28 16:17:27.033 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:17:27.038 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:17:27.230 +05:00 [INF] Executed DbCommand (188ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:17:37.242 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:17:37.245 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:17:37.438 +05:00 [INF] Executed DbCommand (191ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:17:47.449 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:17:47.451 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:17:47.944 +05:00 [INF] Executed DbCommand (492ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:17:57.954 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:17:57.958 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:17:58.333 +05:00 [INF] Executed DbCommand (369ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:18:08.347 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:18:08.352 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:18:08.899 +05:00 [INF] Executed DbCommand (542ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:18:09.550 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:18:09.551 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:18:09.811 +05:00 [INF] Executed DbCommand (259ms) [Parameters=[@__tenantId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT t.id AS "Id", t.tenant_code AS "TenantCode"
+FROM tenants AS t
+WHERE t.id = @__tenantId_0 AND t.is_active
+LIMIT 1
+2026-11-28 16:18:09.817 +05:00 [INF] Retrieving catalog products
+2026-11-28 16:18:10.128 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:18:10.538 +05:00 [INF] Executed DbCommand (408ms) [Parameters=[@__tenantId_Value_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT p.id, p.attributes, p.barcode, p.base_unit_id, p.category_id, p.created_at, p.default_purchase_price, p.default_sales_price, p.is_active, p.is_deleted, p.is_service, p.minimum_stock, p.name, p.pack_size, p.product_code, p.secondary_unit_id, p.tenant_id, p.updated_at, p.weighted_avg_cost, c.id, c.created_at, c.description, c.is_active, c.name, c.tenant_id, u.id, u.aliases, u.allow_fractional, u.created_at, u.is_active, u.name, u.tenant_id, u.unit_code
+FROM products AS p
+LEFT JOIN categories AS c ON p.category_id = c.id
+INNER JOIN units_of_measure AS u ON p.base_unit_id = u.id
+WHERE p.tenant_id = @__tenantId_Value_0 AND NOT (p.is_deleted) AND p.is_active
+ORDER BY p.name
+2026-11-28 16:18:10.573 +05:00 [INF] HTTP GET /api/Catalog/products responded 200 in 1051.7625 ms
+2026-11-28 16:18:18.912 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:18:18.915 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:18:19.405 +05:00 [INF] Executed DbCommand (487ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:18:29.432 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:18:29.436 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:18:30.075 +05:00 [INF] Executed DbCommand (635ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:18:40.095 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:18:40.097 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:18:40.316 +05:00 [INF] Executed DbCommand (216ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:18:50.330 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:18:50.333 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:18:50.553 +05:00 [INF] Executed DbCommand (216ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:19:00.579 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:19:00.584 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:19:00.812 +05:00 [INF] Executed DbCommand (223ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:19:10.831 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:19:10.835 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:19:11.427 +05:00 [INF] Executed DbCommand (587ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:19:21.449 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:19:21.454 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:19:21.704 +05:00 [INF] Executed DbCommand (246ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:19:31.719 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:19:31.721 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:19:31.928 +05:00 [INF] Executed DbCommand (206ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:19:33.466 +05:00 [INF] Retrieving catalog products
+2026-11-28 16:19:33.509 +05:00 [WRN] Catalog product retrieval failed
+2026-11-28 16:19:33.512 +05:00 [INF] HTTP GET /api/Catalog/products responded 400 in 46.7366 ms
+2026-11-28 16:19:41.949 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:19:41.954 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:19:42.676 +05:00 [INF] Executed DbCommand (718ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:19:52.694 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:19:52.697 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:19:52.922 +05:00 [INF] Executed DbCommand (222ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:20:02.933 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:20:02.935 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:20:03.367 +05:00 [INF] Executed DbCommand (431ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:20:13.381 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:20:13.385 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:20:13.820 +05:00 [INF] Executed DbCommand (430ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:20:23.831 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:20:23.833 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:20:24.047 +05:00 [INF] Executed DbCommand (213ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:20:26.999 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:20:27.002 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:20:27.188 +05:00 [INF] Executed DbCommand (184ms) [Parameters=[@__tenantId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT t.id AS "Id", t.tenant_code AS "TenantCode"
+FROM tenants AS t
+WHERE t.id = @__tenantId_0 AND t.is_active
+LIMIT 1
+2026-11-28 16:20:27.194 +05:00 [INF] Retrieving catalog products
+2026-11-28 16:20:27.378 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:20:27.563 +05:00 [INF] Executed DbCommand (183ms) [Parameters=[@__tenantId_Value_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT p.id, p.attributes, p.barcode, p.base_unit_id, p.category_id, p.created_at, p.default_purchase_price, p.default_sales_price, p.is_active, p.is_deleted, p.is_service, p.minimum_stock, p.name, p.pack_size, p.product_code, p.secondary_unit_id, p.tenant_id, p.updated_at, p.weighted_avg_cost, c.id, c.created_at, c.description, c.is_active, c.name, c.tenant_id, u.id, u.aliases, u.allow_fractional, u.created_at, u.is_active, u.name, u.tenant_id, u.unit_code
+FROM products AS p
+LEFT JOIN categories AS c ON p.category_id = c.id
+INNER JOIN units_of_measure AS u ON p.base_unit_id = u.id
+WHERE p.tenant_id = @__tenantId_Value_0 AND NOT (p.is_deleted) AND p.is_active
+ORDER BY p.name
+2026-11-28 16:20:27.569 +05:00 [INF] HTTP GET /api/Catalog/products responded 200 in 574.1725 ms
+2026-11-28 16:20:34.064 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:20:34.068 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:20:34.286 +05:00 [INF] Executed DbCommand (215ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:20:44.297 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:20:44.300 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:20:44.527 +05:00 [INF] Executed DbCommand (222ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:20:54.539 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:20:54.540 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:20:54.833 +05:00 [INF] Executed DbCommand (292ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:21:04.942 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:21:04.944 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:21:05.211 +05:00 [INF] Executed DbCommand (266ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:21:15.228 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:21:15.230 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:21:15.433 +05:00 [INF] Executed DbCommand (201ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:21:29.623 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:21:29.624 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:21:29.849 +05:00 [INF] Executed DbCommand (222ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:21:39.864 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:21:39.866 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:21:40.059 +05:00 [INF] Executed DbCommand (190ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:21:50.081 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:21:50.085 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:21:52.703 +05:00 [INF] Executed DbCommand (2,614ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:22:02.720 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:22:02.722 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:22:03.931 +05:00 [INF] Executed DbCommand (1,208ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:22:13.947 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:22:13.950 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:22:14.146 +05:00 [INF] Executed DbCommand (192ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:22:24.167 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:22:24.171 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:22:24.401 +05:00 [INF] Executed DbCommand (226ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:22:34.416 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:22:34.417 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:22:34.970 +05:00 [INF] Executed DbCommand (552ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:22:44.984 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:22:44.992 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:22:45.601 +05:00 [INF] Executed DbCommand (608ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:22:55.616 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:22:55.617 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:22:56.123 +05:00 [INF] Executed DbCommand (505ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:24:15.165 +05:00 [WRN] No instantiatable types implementing `IEntityTypeConfiguration` were found while while scanning assembly 'LedgerAI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.
+2026-11-28 16:24:17.448 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:24:17.451 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:24:18.985 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:24:18.989 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:24:19.234 +05:00 [INF] Executed DbCommand (214ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT migration_id, product_version
+FROM "__EFMigrationsHistory"
+ORDER BY migration_id;
+2026-11-28 16:24:19.287 +05:00 [INF] Database readiness check passed; no pending EF Core migrations
+2026-11-28 16:24:19.306 +05:00 [INF] OutboxDispatcherWorker started
+2026-11-28 16:24:19.899 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:24:20.116 +05:00 [INF] Executed DbCommand (205ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:24:30.428 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:24:30.617 +05:00 [INF] Executed DbCommand (186ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:24:40.817 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:24:40.995 +05:00 [INF] Executed DbCommand (175ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:24:51.198 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:24:51.380 +05:00 [INF] Executed DbCommand (176ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:25:01.557 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:25:01.737 +05:00 [INF] Executed DbCommand (177ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:25:11.941 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:25:12.120 +05:00 [INF] Executed DbCommand (178ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:25:22.326 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:25:22.512 +05:00 [INF] Executed DbCommand (183ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:25:32.709 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:25:32.887 +05:00 [INF] Executed DbCommand (175ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:25:43.074 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:25:43.260 +05:00 [INF] Executed DbCommand (184ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:25:53.450 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:25:54.053 +05:00 [INF] Executed DbCommand (598ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:26:04.251 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:26:04.429 +05:00 [INF] Executed DbCommand (176ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:26:14.629 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:26:14.807 +05:00 [INF] Executed DbCommand (176ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:26:25.021 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:26:25.215 +05:00 [INF] Executed DbCommand (191ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:26:35.416 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:26:35.612 +05:00 [INF] Executed DbCommand (193ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:26:45.807 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:26:45.989 +05:00 [INF] Executed DbCommand (177ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:26:56.181 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:26:56.366 +05:00 [INF] Executed DbCommand (183ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:27:06.562 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:27:06.750 +05:00 [INF] Executed DbCommand (186ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:27:16.939 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:27:17.117 +05:00 [INF] Executed DbCommand (175ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:27:27.327 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:27:27.506 +05:00 [INF] Executed DbCommand (176ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:27:37.702 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:27:37.887 +05:00 [INF] Executed DbCommand (182ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:27:48.093 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:27:48.278 +05:00 [INF] Executed DbCommand (181ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:27:58.488 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:27:58.670 +05:00 [INF] Executed DbCommand (180ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:28:09.243 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:28:09.424 +05:00 [INF] Executed DbCommand (179ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:28:19.612 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:28:19.795 +05:00 [INF] Executed DbCommand (181ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:28:29.989 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:28:30.171 +05:00 [INF] Executed DbCommand (178ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:28:40.368 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:28:40.552 +05:00 [INF] Executed DbCommand (178ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:28:43.898 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:28:43.901 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:28:44.078 +05:00 [INF] Executed DbCommand (175ms) [Parameters=[@__tenantId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT t.id AS "Id", t.tenant_code AS "TenantCode"
+FROM tenants AS t
+WHERE t.id = @__tenantId_0 AND t.is_active
+LIMIT 1
+2026-11-28 16:28:44.095 +05:00 [INF] HTTP GET /api/Catalog/products responded 401 in 215.7261 ms
+2026-11-28 16:28:50.750 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:28:50.929 +05:00 [INF] Executed DbCommand (176ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:28:51.992 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:28:51.994 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:28:52.171 +05:00 [INF] Executed DbCommand (175ms) [Parameters=[@__tenantId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT t.id AS "Id", t.tenant_code AS "TenantCode"
+FROM tenants AS t
+WHERE t.id = @__tenantId_0 AND t.is_active
+LIMIT 1
+2026-11-28 16:28:52.249 +05:00 [INF] Retrieving catalog products
+2026-11-28 16:28:52.505 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:28:52.687 +05:00 [INF] Executed DbCommand (179ms) [Parameters=[@__tenantId_Value_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT p.id, p.attributes, p.barcode, p.base_unit_id, p.category_id, p.created_at, p.default_purchase_price, p.default_sales_price, p.is_active, p.is_deleted, p.is_service, p.minimum_stock, p.name, p.pack_size, p.product_code, p.secondary_unit_id, p.tenant_id, p.updated_at, p.weighted_avg_cost, c.id, c.created_at, c.description, c.is_active, c.name, c.tenant_id, u.id, u.aliases, u.allow_fractional, u.created_at, u.is_active, u.name, u.tenant_id, u.unit_code
+FROM products AS p
+LEFT JOIN categories AS c ON p.category_id = c.id
+INNER JOIN units_of_measure AS u ON p.base_unit_id = u.id
+WHERE p.tenant_id = @__tenantId_Value_0 AND NOT (p.is_deleted) AND p.is_active
+ORDER BY p.name
+2026-11-28 16:28:52.729 +05:00 [INF] HTTP GET /api/Catalog/products responded 200 in 738.6123 ms
+2026-11-28 16:29:01.146 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:29:01.335 +05:00 [INF] Executed DbCommand (182ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:29:11.539 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:29:11.721 +05:00 [INF] Executed DbCommand (177ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:29:23.196 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:29:23.398 +05:00 [INF] Executed DbCommand (201ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:29:33.605 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:29:33.800 +05:00 [INF] Executed DbCommand (194ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:29:44.014 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:29:44.206 +05:00 [INF] Executed DbCommand (191ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:29:54.414 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:29:54.626 +05:00 [INF] Executed DbCommand (210ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:30:04.818 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:30:05.012 +05:00 [INF] Executed DbCommand (184ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:30:15.221 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:30:15.408 +05:00 [INF] Executed DbCommand (185ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:30:25.613 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:30:25.806 +05:00 [INF] Executed DbCommand (191ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:30:35.999 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:30:36.187 +05:00 [INF] Executed DbCommand (185ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:30:46.399 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:30:46.611 +05:00 [INF] Executed DbCommand (210ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:30:56.811 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:30:57.004 +05:00 [INF] Executed DbCommand (190ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:31:07.216 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:31:07.430 +05:00 [INF] Executed DbCommand (207ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:31:17.639 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:31:17.828 +05:00 [INF] Executed DbCommand (184ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:31:28.026 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:31:28.220 +05:00 [INF] Executed DbCommand (187ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:31:38.481 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:31:38.716 +05:00 [INF] Executed DbCommand (232ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:31:48.927 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:31:49.124 +05:00 [INF] Executed DbCommand (191ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:31:59.325 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:31:59.689 +05:00 [INF] Executed DbCommand (360ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:32:09.915 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:32:10.123 +05:00 [INF] Executed DbCommand (201ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:32:20.485 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:32:20.778 +05:00 [INF] Executed DbCommand (288ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:32:30.981 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:32:31.197 +05:00 [INF] Executed DbCommand (210ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:32:41.430 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:32:41.689 +05:00 [INF] Executed DbCommand (254ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:32:52.012 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:32:52.240 +05:00 [INF] Executed DbCommand (225ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:33:02.613 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:33:03.348 +05:00 [INF] Executed DbCommand (734ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:33:13.607 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:33:14.288 +05:00 [INF] Executed DbCommand (674ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:33:24.543 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:33:24.755 +05:00 [INF] Executed DbCommand (209ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:33:35.011 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:33:35.218 +05:00 [INF] Executed DbCommand (202ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:33:45.444 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:33:45.644 +05:00 [INF] Executed DbCommand (198ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:33:56.163 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:33:56.400 +05:00 [INF] Executed DbCommand (230ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:34:06.601 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:34:06.790 +05:00 [INF] Executed DbCommand (186ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:34:17.011 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:34:17.196 +05:00 [INF] Executed DbCommand (183ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:34:31.015 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:34:31.239 +05:00 [INF] Executed DbCommand (222ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:34:41.440 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:34:41.622 +05:00 [INF] Executed DbCommand (176ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:34:51.963 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:34:52.207 +05:00 [INF] Executed DbCommand (242ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:35:02.443 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:35:02.628 +05:00 [INF] Executed DbCommand (184ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:35:17.019 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:35:25.619 +05:00 [INF] Executed DbCommand (8,598ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:35:36.495 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:35:36.698 +05:00 [INF] Executed DbCommand (201ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:35:46.892 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:35:47.076 +05:00 [INF] Executed DbCommand (181ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:35:57.288 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:35:57.484 +05:00 [INF] Executed DbCommand (190ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:36:07.682 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:36:07.871 +05:00 [INF] Executed DbCommand (181ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:36:18.080 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:36:18.264 +05:00 [INF] Executed DbCommand (182ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:36:28.893 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:36:29.075 +05:00 [INF] Executed DbCommand (177ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:36:39.282 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:36:39.467 +05:00 [INF] Executed DbCommand (180ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:36:49.681 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:36:49.866 +05:00 [INF] Executed DbCommand (180ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:37:00.080 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:37:00.285 +05:00 [INF] Executed DbCommand (203ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:37:10.608 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:37:10.798 +05:00 [INF] Executed DbCommand (186ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:37:20.999 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:37:21.182 +05:00 [INF] Executed DbCommand (177ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:37:31.388 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:37:31.568 +05:00 [INF] Executed DbCommand (178ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:37:41.776 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:37:41.995 +05:00 [INF] Executed DbCommand (213ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:37:52.222 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:37:52.424 +05:00 [INF] Executed DbCommand (199ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:38:02.628 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:38:02.818 +05:00 [INF] Executed DbCommand (184ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:38:13.070 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:38:13.282 +05:00 [INF] Executed DbCommand (210ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:38:23.480 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:38:23.670 +05:00 [INF] Executed DbCommand (187ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:38:33.873 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:38:34.089 +05:00 [INF] Executed DbCommand (210ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:38:44.371 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:38:44.588 +05:00 [INF] Executed DbCommand (210ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:38:54.807 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:38:55.005 +05:00 [INF] Executed DbCommand (194ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:39:05.216 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:39:05.444 +05:00 [INF] Executed DbCommand (225ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:39:15.708 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:39:15.907 +05:00 [INF] Executed DbCommand (193ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:39:26.109 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:39:26.296 +05:00 [INF] Executed DbCommand (182ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:39:37.807 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:39:37.992 +05:00 [INF] Executed DbCommand (180ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:39:48.259 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:39:48.451 +05:00 [INF] Executed DbCommand (185ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:39:58.649 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:39:58.831 +05:00 [INF] Executed DbCommand (179ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:40:09.042 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:40:09.230 +05:00 [INF] Executed DbCommand (185ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:40:19.432 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:40:19.622 +05:00 [INF] Executed DbCommand (184ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:40:29.825 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:40:30.346 +05:00 [INF] Executed DbCommand (519ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:40:40.556 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:40:40.737 +05:00 [INF] Executed DbCommand (175ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:40:50.941 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:40:51.132 +05:00 [INF] Executed DbCommand (185ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:41:01.330 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:41:01.518 +05:00 [INF] Executed DbCommand (182ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:41:11.729 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:41:11.924 +05:00 [INF] Executed DbCommand (190ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:41:22.129 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:41:22.320 +05:00 [INF] Executed DbCommand (185ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:41:32.520 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:41:32.712 +05:00 [INF] Executed DbCommand (185ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:41:42.921 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:41:43.123 +05:00 [INF] Executed DbCommand (195ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:41:53.334 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:41:53.905 +05:00 [INF] Executed DbCommand (568ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:42:04.106 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:42:04.309 +05:00 [INF] Executed DbCommand (196ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:42:14.522 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:42:14.788 +05:00 [INF] Executed DbCommand (260ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:42:25.054 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:42:25.283 +05:00 [INF] Executed DbCommand (223ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:42:35.494 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:42:35.672 +05:00 [INF] Executed DbCommand (176ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:42:50.233 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:42:52.794 +05:00 [INF] Executed DbCommand (2,427ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:43:04.250 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:43:05.403 +05:00 [INF] Executed DbCommand (1,151ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:43:16.313 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:43:16.583 +05:00 [INF] Executed DbCommand (269ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:43:28.185 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:43:28.422 +05:00 [INF] Executed DbCommand (231ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:43:38.657 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:43:38.850 +05:00 [INF] Executed DbCommand (187ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:43:49.035 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:43:49.219 +05:00 [INF] Executed DbCommand (180ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:43:59.895 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:44:00.336 +05:00 [INF] Executed DbCommand (435ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:44:10.527 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:44:10.705 +05:00 [INF] Executed DbCommand (177ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:44:20.885 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:44:21.075 +05:00 [INF] Executed DbCommand (188ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:44:31.258 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:44:31.439 +05:00 [INF] Executed DbCommand (177ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:44:42.872 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:44:43.056 +05:00 [INF] Executed DbCommand (182ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:44:53.252 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:44:53.447 +05:00 [INF] Executed DbCommand (188ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:45:03.662 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:45:03.879 +05:00 [INF] Executed DbCommand (213ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:45:14.077 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:45:14.270 +05:00 [INF] Executed DbCommand (189ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:45:24.480 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:45:24.674 +05:00 [INF] Executed DbCommand (188ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:45:34.874 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:45:35.076 +05:00 [INF] Executed DbCommand (201ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:45:45.292 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:45:45.489 +05:00 [INF] Executed DbCommand (191ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:45:55.696 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:45:55.889 +05:00 [INF] Executed DbCommand (189ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:46:06.758 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:46:06.957 +05:00 [INF] Executed DbCommand (193ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:46:17.400 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:46:17.593 +05:00 [INF] Executed DbCommand (191ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:46:27.799 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:46:28.437 +05:00 [INF] Executed DbCommand (633ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:46:38.660 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:46:38.863 +05:00 [INF] Executed DbCommand (200ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:46:49.317 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:46:49.523 +05:00 [INF] Executed DbCommand (203ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:46:59.734 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:46:59.927 +05:00 [INF] Executed DbCommand (191ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:47:11.228 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:47:11.432 +05:00 [INF] Executed DbCommand (198ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:47:25.088 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:47:29.375 +05:00 [INF] Executed DbCommand (4,280ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:47:39.865 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:47:40.066 +05:00 [INF] Executed DbCommand (197ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:47:50.710 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:47:50.907 +05:00 [INF] Executed DbCommand (193ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:48:01.486 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:48:02.131 +05:00 [INF] Executed DbCommand (639ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:48:12.780 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:48:12.974 +05:00 [INF] Executed DbCommand (192ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:48:30.424 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:48:30.612 +05:00 [INF] Executed DbCommand (186ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:48:41.806 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:48:42.007 +05:00 [INF] Executed DbCommand (196ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:48:52.885 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:48:53.524 +05:00 [INF] Executed DbCommand (633ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:49:03.722 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:49:03.924 +05:00 [INF] Executed DbCommand (199ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:49:14.798 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:49:15.677 +05:00 [INF] Executed DbCommand (876ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:49:25.913 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:49:26.113 +05:00 [INF] Executed DbCommand (194ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:49:36.571 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:49:36.775 +05:00 [INF] Executed DbCommand (198ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:49:50.064 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:49:52.106 +05:00 [INF] Executed DbCommand (2,039ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:50:02.359 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:50:02.994 +05:00 [INF] Executed DbCommand (632ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:50:13.451 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:50:13.649 +05:00 [INF] Executed DbCommand (195ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:50:23.870 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:50:24.491 +05:00 [INF] Executed DbCommand (615ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:50:35.136 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:50:35.346 +05:00 [INF] Executed DbCommand (204ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:50:45.584 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:50:45.783 +05:00 [INF] Executed DbCommand (192ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:50:55.993 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:50:56.185 +05:00 [INF] Executed DbCommand (187ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:51:06.992 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:51:07.184 +05:00 [INF] Executed DbCommand (189ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:51:17.376 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:51:17.569 +05:00 [INF] Executed DbCommand (190ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:51:27.775 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:51:27.967 +05:00 [INF] Executed DbCommand (188ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:51:38.408 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:51:38.643 +05:00 [INF] Executed DbCommand (233ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:51:48.849 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:51:49.477 +05:00 [INF] Executed DbCommand (622ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:52:00.342 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:52:00.552 +05:00 [INF] Executed DbCommand (204ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:52:11.806 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:52:12.010 +05:00 [INF] Executed DbCommand (199ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:52:22.225 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:52:22.855 +05:00 [INF] Executed DbCommand (626ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:52:33.323 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:52:33.527 +05:00 [INF] Executed DbCommand (200ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:52:45.732 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:52:46.630 +05:00 [INF] Executed DbCommand (892ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:52:57.089 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:52:57.292 +05:00 [INF] Executed DbCommand (199ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:53:07.495 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:53:07.698 +05:00 [INF] Executed DbCommand (197ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:53:17.908 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:53:18.103 +05:00 [INF] Executed DbCommand (194ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:53:28.299 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:53:28.496 +05:00 [INF] Executed DbCommand (190ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:53:38.720 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:53:39.771 +05:00 [INF] Executed DbCommand (1,044ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:53:49.968 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:53:50.171 +05:00 [INF] Executed DbCommand (196ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:54:00.376 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:54:00.994 +05:00 [INF] Executed DbCommand (617ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:54:11.205 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:54:11.400 +05:00 [INF] Executed DbCommand (193ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:54:21.843 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:54:22.459 +05:00 [INF] Executed DbCommand (615ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:54:33.314 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:54:33.518 +05:00 [INF] Executed DbCommand (197ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:54:43.908 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:54:44.148 +05:00 [INF] Executed DbCommand (238ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:54:58.647 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:54:59.317 +05:00 [INF] Executed DbCommand (668ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:55:09.542 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:55:09.754 +05:00 [INF] Executed DbCommand (206ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:55:20.561 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:55:21.242 +05:00 [INF] Executed DbCommand (675ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:55:31.436 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:55:31.669 +05:00 [INF] Executed DbCommand (228ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:55:42.912 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:55:43.103 +05:00 [INF] Executed DbCommand (189ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:55:53.572 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:55:53.768 +05:00 [INF] Executed DbCommand (194ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:56:04.641 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:56:04.836 +05:00 [INF] Executed DbCommand (190ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:56:15.094 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:56:15.327 +05:00 [INF] Executed DbCommand (227ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:56:25.776 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:56:25.960 +05:00 [INF] Executed DbCommand (179ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:56:36.389 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:56:37.430 +05:00 [INF] Executed DbCommand (1,038ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:56:47.761 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:56:47.995 +05:00 [INF] Executed DbCommand (231ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:56:58.219 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:56:58.418 +05:00 [INF] Executed DbCommand (195ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:57:08.625 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:57:08.851 +05:00 [INF] Executed DbCommand (220ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:57:19.074 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:57:19.290 +05:00 [INF] Executed DbCommand (214ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:59:18.729 +05:00 [WRN] No instantiatable types implementing `IEntityTypeConfiguration` were found while while scanning assembly 'LedgerAI.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.
+2026-11-28 16:59:21.150 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:59:21.154 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:59:22.682 +05:00 [WRN] Database connection opened without an active tenant context
+2026-11-28 16:59:22.683 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:59:22.904 +05:00 [INF] Executed DbCommand (201ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT migration_id, product_version
+FROM "__EFMigrationsHistory"
+ORDER BY migration_id;
+2026-11-28 16:59:22.958 +05:00 [INF] Database readiness check passed; no pending EF Core migrations
+2026-11-28 16:59:22.977 +05:00 [INF] OutboxDispatcherWorker started
+2026-11-28 16:59:23.527 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:59:23.723 +05:00 [INF] Executed DbCommand (190ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:59:33.988 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:59:34.175 +05:00 [INF] Executed DbCommand (185ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:59:35.207 +05:00 [INF] HTTP GET / responded 404 in 4.3324 ms
+2026-11-28 16:59:41.359 +05:00 [INF] HTTP GET /health responded 200 in 17.0884 ms
+2026-11-28 16:59:44.472 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 16:59:44.701 +05:00 [INF] Executed DbCommand (224ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 16:59:57.472 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 17:00:00.738 +05:00 [INF] Executed DbCommand (3,258ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 17:00:10.974 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 17:00:11.285 +05:00 [INF] Executed DbCommand (306ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 17:00:21.506 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 17:00:21.702 +05:00 [INF] Executed DbCommand (191ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 17:00:24.926 +05:00 [INF] HTTP GET / responded 404 in 0.3000 ms
+2026-11-28 17:00:32.324 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 17:00:32.331 +05:00 [INF] Retrieving catalog products
+2026-11-28 17:00:32.334 +05:00 [WRN] Catalog product retrieval failed
+2026-11-28 17:00:32.359 +05:00 [INF] HTTP GET /api/catalog/products responded 400 in 59.7547 ms
+2026-11-28 17:00:32.510 +05:00 [INF] Executed DbCommand (185ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 17:00:42.715 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 17:00:42.912 +05:00 [INF] Executed DbCommand (191ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 17:00:53.127 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 17:00:53.385 +05:00 [INF] Executed DbCommand (251ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2
+2026-11-28 17:01:03.591 +05:00 [INF] Database connection opened to aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+2026-11-28 17:01:03.777 +05:00 [INF] Executed DbCommand (184ms) [Parameters=[@__now_0='?' (DbType = DateTime), @__lockExpiry_1='?' (DbType = DateTime), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT o.id, o.attempt_count, o.available_at, o.created_at, o.dedupe_key, o.event_type, o.last_error, o.locked_at, o.payload, o.processed_at, o.tenant_id
+FROM outbox_events AS o
+WHERE o.processed_at IS NULL AND o.attempt_count < 5 AND o.available_at <= @__now_0 AND (o.locked_at IS NULL OR o.locked_at < @__lockExpiry_1)
+ORDER BY o.available_at
+LIMIT @__p_2

@@ -111,7 +111,7 @@ sequenceDiagram
     Controller-->>Client: Return ApiResponseDto<T> JSON (200 OK / 400 Bad Request)
 ```
 
-`TenantResolutionMiddleware` prefers `X-Tenant-Id`, then checks `tenant_id` and `TenantId` claims. `TenantContext` is scoped per request; `TenantRlsInterceptor` uses its tenant ID to set `app.current_tenant` on an opened database connection. The project currently does not register authentication middleware or provide login/auth endpoints, so those claims and a runtime current-user identity are not presently populated by the API. Do not treat a client-supplied tenant header as proof of tenant membership in a production authentication design.
+`TenantResolutionMiddleware` prefers `X-Tenant-Id`, then checks `tenant_id` and `TenantId` claims, and validates that the resolved tenant exists and is active (`IsActive`) in `tenants` (returning `401 Unauthorized` if invalid or inactive). Public paths (`/health`, `/api/metadata`, `/api/webhooks`) bypass tenant validation. `TenantContext` is scoped per request; `TenantRlsInterceptor` uses its tenant ID to set `app.current_tenant` on opened connections and before `SaveChanges` / `SaveChangesAsync`. The project currently does not register authentication middleware or provide login/auth endpoints, so those claims and a runtime current-user identity are not presently populated by the API. Do not treat a client-supplied tenant header as proof of tenant membership in a production authentication design.
 
 ---
 
@@ -268,8 +268,8 @@ Internal EF Core entity models (`src/Modules/*/Entities`) are strictly decoupled
 * **Controllers & Hubs** only accept and return strongly typed DTOs (`src/Data/Dtos/*`).
 * **Entities** are never serialized directly into HTTP responses, preventing accidental leakage of internal keys, password hashes, or sensitive financial state.
 
-### PostgreSQL Row-Level Security Connection Interceptor
-The `TenantRlsInterceptor` hooks into EF Core's connection lifecycle:
+### PostgreSQL Row-Level Security Connection & SaveChanges Interceptor
+`TenantRlsInterceptor` implements both `DbConnectionInterceptor` and `ISaveChangesInterceptor` so `app.current_tenant` is set on connection open and re-applied on already-open pooled connections before `SaveChanges` / `SaveChangesAsync`:
 ```csharp
 public override async Task ConnectionOpenedAsync(
     DbConnection connection,
@@ -279,13 +279,7 @@ public override async Task ConnectionOpenedAsync(
     var tenantId = _tenantProvider.GetCurrentTenantId();
     if (tenantId.HasValue && tenantId.Value != Guid.Empty)
     {
-        await using var command = connection.CreateCommand();
-        command.CommandText = "SELECT set_config('app.current_tenant', @tenantId, false)";
-        var parameter = command.CreateParameter();
-        parameter.ParameterName = "@tenantId";
-        parameter.Value = tenantId.Value.ToString();
-        command.Parameters.Add(parameter);
-        await command.ExecuteNonQueryAsync(cancellationToken);
+        await SetTenantContextAsync(connection, tenantId.Value, cancellationToken);
     }
     await base.ConnectionOpenedAsync(connection, eventData, cancellationToken);
 }
@@ -338,10 +332,10 @@ flowchart LR
 * **Outbound:** `WhatsAppClient` handles outbound template notifications and interactive order confirmation messages.
 
 ### Transactional Outbox Background Worker
-`OutboxDispatcherWorker` runs as an ASP.NET Core `BackgroundService`:
-1. Periodically polls the `outbox_events` table for unprocessed events (`WHERE processed_at IS NULL AND available_at <= now()`).
-2. Dispatches notifications (SignalR alerts, WhatsApp confirmation messages).
-3. Marks events as processed or applies exponential backoff on transient failure.
+`OutboxDispatcherWorker` runs as an ASP.NET Core `BackgroundService` using `IServiceScopeFactory` to resolve scoped `LedgerDbContext` and `TenantContext` instances:
+1. Periodically polls `outbox_events` every 10 seconds for unprocessed events (`ProcessedAt == null && AvailableAt <= UtcNow && (LockedAt == null || LockedAt < UtcNow - 2m)`).
+2. Sets `TenantContext` per event, acquires an optimistic `LockedAt` lease, and increments `AttemptCount`.
+3. Dispatches the event and marks `ProcessedAt`, or records `LastError` and schedules a 1-minute retry delay on failure.
 4. Ensures database transactions commit reliably without distributed 2-phase commit overhead.
 
 ---
@@ -355,10 +349,21 @@ flowchart LR
 | **System** | `GET` | `/api/metadata` | Health, version, environment, and database engine status. |
 | **System** | `GET` | `/health` | ASP.NET Core health check endpoint. |
 | **Catalog** | `GET` | `/api/catalog/products` | Retrieve active products with pricing and UOM details. |
+| **Catalog** | `GET` | `/api/catalog/products/{id}` | Retrieve a single product by ID. |
+| **Catalog** | `GET` | `/api/catalog/categories` | Retrieve active product categories. |
+| **Catalog** | `GET` | `/api/catalog/uom` | Retrieve active units of measure. |
 | **Inventory**| `GET` | `/api/inventory/warehouses` | List active godowns/warehouses. |
+| **Inventory**| `GET` | `/api/inventory/stock` | List stock items (optional `?warehouseId=` filter). |
+| **Inventory**| `GET` | `/api/inventory/batches` | List FEFO stock batches (`?productId=&warehouseId=`). |
 | **Accounts** | `GET` | `/api/accounts` | Query party registers, current balances, and risk tiers. |
+| **Accounts** | `GET` | `/api/accounts/{id}` | Retrieve a single account by ID. |
+| **Accounts** | `GET` | `/api/accounts/{id}/ledger` | Retrieve ledger entries for an account. |
 | **Orders** | `GET` | `/api/orders` | Retrieve wholesale sales orders and approval states. |
+| **Orders** | `GET` | `/api/orders/{id}` | Retrieve a single order by ID. |
+| **Orders** | `POST` | `/api/orders` | Create a new wholesale order with items. |
 | **Invoicing**| `GET` | `/api/invoices` | List dual-series purchase (`00`) and sale (`01`) invoices. |
+| **Invoicing**| `GET` | `/api/invoices/{id}` | Retrieve a single invoice by ID. |
+| **Invoicing**| `POST` | `/api/invoices` | Create a new invoice with items and charges. |
 | **AI Chat** | `POST` | `/api/aichat/message` | Ingest informal natural language text for intent extraction. |
 | **Webhooks** | `GET` | `/api/webhooks/whatsapp` | Meta Cloud API webhook subscription challenge verification. |
 | **Webhooks** | `POST` | `/api/webhooks/whatsapp` | Inbound WhatsApp messages, voice notes, and delivery receipts. |
