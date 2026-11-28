@@ -342,32 +342,50 @@ flowchart LR
 
 ## 8. API Endpoints, Webhooks & SignalR Hubs
 
-### Summary of REST Endpoints
+### Standard Headers & Response Envelope
 
-| Area | HTTP Method | Endpoint | Description |
-| :--- | :---: | :--- | :--- |
-| **System** | `GET` | `/api/metadata` | Health, version, environment, and database engine status. |
-| **System** | `GET` | `/health` | ASP.NET Core health check endpoint. |
-| **Catalog** | `GET` | `/api/catalog/products` | Retrieve active products with pricing and UOM details. |
-| **Catalog** | `GET` | `/api/catalog/products/{id}` | Retrieve a single product by ID. |
-| **Catalog** | `GET` | `/api/catalog/categories` | Retrieve active product categories. |
-| **Catalog** | `GET` | `/api/catalog/uom` | Retrieve active units of measure. |
-| **Inventory**| `GET` | `/api/inventory/warehouses` | List active godowns/warehouses. |
-| **Inventory**| `GET` | `/api/inventory/stock` | List stock items (optional `?warehouseId=` filter). |
-| **Inventory**| `GET` | `/api/inventory/batches` | List FEFO stock batches (`?productId=&warehouseId=`). |
-| **Accounts** | `GET` | `/api/accounts` | Query party registers, current balances, and risk tiers. |
-| **Accounts** | `GET` | `/api/accounts/{id}` | Retrieve a single account by ID. |
-| **Accounts** | `GET` | `/api/accounts/{id}/ledger` | Retrieve ledger entries for an account. |
-| **Orders** | `GET` | `/api/orders` | Retrieve wholesale sales orders and approval states. |
-| **Orders** | `GET` | `/api/orders/{id}` | Retrieve a single order by ID. |
-| **Orders** | `POST` | `/api/orders` | Create a new wholesale order with items. |
-| **Invoicing**| `GET` | `/api/invoices` | List dual-series purchase (`00`) and sale (`01`) invoices. |
-| **Invoicing**| `GET` | `/api/invoices/{id}` | Retrieve a single invoice by ID. |
-| **Invoicing**| `POST` | `/api/invoices` | Create a new invoice with items and charges. |
-| **AI Chat** | `POST` | `/api/aichat/message` | Ingest informal natural language text for intent extraction. |
-| **Webhooks** | `GET` | `/api/webhooks/whatsapp` | Meta Cloud API webhook subscription challenge verification. |
-| **Webhooks** | `POST` | `/api/webhooks/whatsapp` | Inbound WhatsApp messages, voice notes, and delivery receipts. |
-| **SignalR** | `WSS` | `/hubs/ledger` | Live WebSocket hub for ERP stock changes and AI decision logs. |
+* **Required Tenant Header (all tenant-scoped endpoints):** `X-Tenant-Id: <uuid>` (resolved by `TenantResolutionMiddleware` and validated against active `tenants`; invalid/inactive tenants return `401 Unauthorized` with `ApiResponseDto<object>`).
+* **Optional Tracing Header (all endpoints):** `X-Correlation-ID: <string>` (echoed in response headers and Serilog context; defaults to `HttpContext.TraceIdentifier`).
+* **Public Endpoints (no `X-Tenant-Id` required):** `/health`, `/api/metadata`, `/api/webhooks/whatsapp`, and Development-only `/openapi/v1.json`, `/scalar/v1`.
+* **Standard Response Envelope (`ApiResponseDto<T>`):**
+  ```json
+  {
+    "success": true,
+    "message": null,
+    "data": { },
+    "errors": null,
+    "timestamp": "2026-11-28T14:00:00Z"
+  }
+  ```
+
+### Complete REST, Webhook, Hub & Docs Endpoints
+
+| Area | Method | Endpoint | Headers | Route / Query Params | Request Body | Response & Status Codes |
+| :--- | :---: | :--- | :--- | :--- | :--- | :--- |
+| **System** | `GET` | `/api/metadata` | Optional `X-Correlation-ID` | — | — | `200 OK`: `ApiResponseDto<object>` (`Application`, `Version`, `Framework`, `Status`, `Environment`, `DatabaseEngine`, `ServerTimeUtc`) |
+| **System** | `GET` | `/health` | Optional `X-Correlation-ID` | — | — | `200 OK`: `text/plain` (`Healthy`) |
+| **Docs** *(Dev)* | `GET` | `/openapi/v1.json` | — | — | — | `200 OK`: OpenAPI 3.x JSON specification |
+| **Docs** *(Dev)* | `GET` | `/scalar/v1` | — | — | — | `200 OK`: Scalar interactive API documentation UI |
+| **Catalog** | `GET` | `/api/catalog/products` | `X-Tenant-Id` (required) | — | — | `200 OK`: `ApiResponseDto<IReadOnlyList<ProductDto>>` (`Id`, `ProductCode`, `Name`, `CategoryId`, `CategoryName`, `BaseUnitId`, `BaseUnitCode`, `DefaultSalesPrice`, `DefaultPurchasePrice`, `MinimumStock`, `IsActive`)<br>`400` / `401`: `ApiResponseDto` failure |
+| **Catalog** | `GET` | `/api/catalog/products/{id}` | `X-Tenant-Id` (required) | Route: `id` (`Guid`) | — | `200 OK`: `ApiResponseDto<ProductDto>`<br>`404 Not Found` / `401`: `ApiResponseDto` failure |
+| **Catalog** | `GET` | `/api/catalog/categories` | `X-Tenant-Id` (required) | — | — | `200 OK`: `ApiResponseDto<IReadOnlyList<CategoryDto>>` (`Id`, `Name`, `Description`, `IsActive`)<br>`400` / `401`: `ApiResponseDto` failure |
+| **Catalog** | `GET` | `/api/catalog/uom` | `X-Tenant-Id` (required) | — | — | `200 OK`: `ApiResponseDto<IReadOnlyList<UnitOfMeasureDto>>` (`Id`, `UnitCode`, `Name`, `AllowFractional`)<br>`400` / `401`: `ApiResponseDto` failure |
+| **Inventory** | `GET` | `/api/inventory/warehouses` | `X-Tenant-Id` (required) | — | — | `200 OK`: `ApiResponseDto<IReadOnlyList<WarehouseDto>>` (`Id`, `WarehouseCode`, `Name`, `Address`, `IsActive`)<br>`400` / `401`: `ApiResponseDto` failure |
+| **Inventory** | `GET` | `/api/inventory/stock` | `X-Tenant-Id` (required) | Query: `warehouseId` (`Guid?`, optional) | — | `200 OK`: `ApiResponseDto<IReadOnlyList<StockItemDto>>` (`Id`, `WarehouseId`, `WarehouseName`, `ProductId`, `ProductCode`, `ProductName`, `QuantityOnHand`, `QuantityReserved`)<br>`400` / `401`: `ApiResponseDto` failure |
+| **Inventory** | `GET` | `/api/inventory/batches` | `X-Tenant-Id` (required) | Query: `productId` (`Guid`), `warehouseId` (`Guid`) | — | `200 OK`: `ApiResponseDto<IReadOnlyList<StockBatchDto>>` (`Id`, `WarehouseId`, `ProductId`, `BatchCode`, `UnitCost`, `QuantityOnHand`, `QuantityReserved`, `QuantityAvailable`, `ExpiresAt`)<br>`400` / `401`: `ApiResponseDto` failure |
+| **Accounts** | `GET` | `/api/accounts` | `X-Tenant-Id` (required) | — | — | `200 OK`: `ApiResponseDto<IReadOnlyList<AccountDto>>` (`Id`, `AccountCode`, `AccountType`, `Name`, `PhoneNo`, `MobileNo`, `CurrentBalance`, `CreditLimit`, `RiskTier`, `IsActive`)<br>`400` / `401`: `ApiResponseDto` failure |
+| **Accounts** | `GET` | `/api/accounts/{id}` | `X-Tenant-Id` (required) | Route: `id` (`Guid`) | — | `200 OK`: `ApiResponseDto<AccountDto>`<br>`404 Not Found` / `401`: `ApiResponseDto` failure |
+| **Accounts** | `GET` | `/api/accounts/{id}/ledger` | `X-Tenant-Id` (required) | Route: `id` (`Guid`) | — | `200 OK`: `ApiResponseDto<IReadOnlyList<LedgerEntryDto>>` (`Id`, `AccountId`, `OrderId`, `InvoiceId`, `EntryType`, `Amount`, `RunningBalance`, `Notes`, `CreatedAt`)<br>`400` / `401`: `ApiResponseDto` failure |
+| **Orders** | `GET` | `/api/orders` | `X-Tenant-Id` (required) | — | — | `200 OK`: `ApiResponseDto<IReadOnlyList<OrderDto>>` (`Id`, `OrderCode`, `AccountId`, `OrderStatus`, `PaymentTerms`, `TotalAmount`, `UpfrontPaidAmount`, `AiConfidenceScore`, `RequiresApproval`, `ApprovalReason`, `CreatedAt`)<br>`400` / `401`: `ApiResponseDto` failure |
+| **Orders** | `GET` | `/api/orders/{id}` | `X-Tenant-Id` (required) | Route: `id` (`Guid`) | — | `200 OK`: `ApiResponseDto<OrderDto>`<br>`404 Not Found` / `401`: `ApiResponseDto` failure |
+| **Orders** | `POST` | `/api/orders` | `X-Tenant-Id` (required), `Content-Type: application/json` | — | `CreateOrderDto`: `AccountId`, `PaymentTerms`, `UpfrontPaidAmount`, `RawIntentSummary?`, `Items[]` (`ProductId`, `WarehouseId`, `BatchId?`, `OrderedUnitId`, `OrderedQuantity`, `OrderedUnitPrice`) | `201 Created` (`Location: /api/orders/{id}`): `ApiResponseDto<OrderDto>`<br>`400` / `401`: `ApiResponseDto` failure |
+| **Invoicing** | `GET` | `/api/invoices` | `X-Tenant-Id` (required) | — | — | `200 OK`: `ApiResponseDto<IReadOnlyList<InvoiceDto>>` (`Id`, `InvoiceType`, `VoucherSeries`, `InvoiceNumber`, `OrderId`, `AccountId`, `InvoiceStatus`, `SubtotalAmount`, `DiscountAmount`, `TaxAmount`, `GrandTotal`, `AmountPaid`, `BalanceDue`, `DueDate`, `IssuedAt`)<br>`400` / `401`: `ApiResponseDto` failure |
+| **Invoicing** | `GET` | `/api/invoices/{id}` | `X-Tenant-Id` (required) | Route: `id` (`Guid`) | — | `200 OK`: `ApiResponseDto<InvoiceDto>`<br>`404 Not Found` / `401`: `ApiResponseDto` failure |
+| **Invoicing** | `POST` | `/api/invoices` | `X-Tenant-Id` (required), `Content-Type: application/json` | — | `CreateInvoiceDto`: `InvoiceType`, `InvoiceNumber`, `OrderId?`, `AccountId`, `WarehouseId?`, `TransporterAccountId?`, `BiltyNumber?`, `DiscountAmount`, `DueDate?`, `Notes?`, `Items[]` (`ProductId`, `WarehouseId`, `BatchId`, `UnitId`, `Quantity`, `UnitPrice`, `DiscountAmount`, `TaxRate`), `Charges[]` (`ChargeType`, `ChargeDirection`, `AccountingTreatment`, `PayableAccountId?`, `Amount`, `Notes?`) | `201 Created` (`Location: /api/invoices/{id}`): `ApiResponseDto<InvoiceDto>`<br>`400` / `401`: `ApiResponseDto` failure |
+| **AI Chat** | `POST` | `/api/aichat/message` | `X-Tenant-Id` (required), `Content-Type: application/json` | — | `string` (JSON string message body) | `200 OK`: `ApiResponseDto<NormalizedIntentDto>` (`IntentType`, `ConfidenceScore`, `CustomerIdentifier`, `Items[]`, `Parameters`, `RawText`)<br>`400` / `401`: `ApiResponseDto` failure *(currently stubbed)* |
+| **Webhooks** | `GET` | `/api/webhooks/whatsapp` | — *(public)* | Query: `hub.mode`, `hub.verify_token`, `hub.challenge` | — | `200 OK`: `challenge` string (if `hub.mode=subscribe` & non-empty token)<br>`403 Forbidden`: otherwise |
+| **Webhooks** | `POST` | `/api/webhooks/whatsapp` | — *(public; Meta HMAC signature header)* | — | `object` (Meta Cloud API webhook JSON payload) | `200 OK`: empty body *(currently stubbed)* |
+| **SignalR** | `WSS` | `/hubs/ledger` | `X-Tenant-Id` (optional) | — | WebSocket / SignalR messages | Real-time ERP stock & AI decision trace events |
 
 ### Interactive Documentation
 * **Scalar Interactive UI:** `http://localhost:5284/scalar/v1` (or `https://localhost:7274/scalar/v1`)
